@@ -21,11 +21,19 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          api-level: 34
-          ndk-version: r26b
-          build-tools: 34.0.0
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y android-sdk-platform-tools-common
+          export ANDROID_SDK_ROOT=/usr/lib/android-sdk
+          export ANDROID_HOME=/usr/lib/android-sdk
+          mkdir -p $ANDROID_SDK_ROOT/cmdline-tools/latest
+          cd $ANDROID_SDK_ROOT/cmdline-tools/latest
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q commandlinetools-linux-11076708_latest.zip
+          rm commandlinetools-linux-11076708_latest.zip
+          mv cmdline-tools/* .
+          rmdir cmdline-tools
+          echo "y" | ./bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "platforms;android-34" "build-tools;34.0.0" "platform-tools" 2>/dev/null
 
       - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v3
