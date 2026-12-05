@@ -20,11 +20,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Generate Gradle Wrapper
-        run: gradle wrapper
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.9'
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --no-build-cache
+        run: ./gradlew :app:assembleDebug --no-daemon --no-build-cache --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
